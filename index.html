@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Akula Family Graduation Weekend Itinerary</title>
+  <style>
+    :root {
+      --navy: #243b63;
+      --navy-dark: #172943;
+      --red: #c8103e;
+      --gold: #f4c95d;
+      --cream: #fff7ea;
+      --paper: #ffffff;
+      --ink: #1f2937;
+      --muted: #6b7280;
+      --line: #e5e7eb;
+      --blue-soft: #eaf2ff;
+      --green-soft: #ecfdf3;
+      --orange-soft: #fff4e6;
+      --purple-soft: #f4edff;
+      --pink-soft: #fff1f5;
+      --dress-bg: #fff8db;
+      --dress-border: #f2c94c;
+      --dress-text: #6b4e00;
+      --shadow: 0 14px 40px rgba(15, 23, 42, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at top left, rgba(200, 16, 62, 0.12), transparent 30%),
+        radial-gradient(circle at top right, rgba(36, 59, 99, 0.16), transparent 28%),
+        #f6f7fb;
+      line-height: 1.45;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .page {
+      width: min(1080px, calc(100% - 28px));
+      margin: 0 auto;
+      padding: 28px 0 42px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--navy), var(--navy-dark));
+      color: white;
+      border-radius: 30px;
+      padding: 34px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      right: -70px;
+      top: -90px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 18px 0 8px;
+      font-size: clamp(2rem, 5vw, 4.1rem);
+      line-height: 0.98;
+      letter-spacing: -0.055em;
+    }
+
+    .subtitle {
+      max-width: 780px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.84);
+      font-size: clamp(1rem, 2vw, 1.18rem);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 26px;
+    }
+
+    .hero-card {
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 14px;
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card span {
+      display: block;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 0.96rem;
+    }
+
+    .quick-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0 0;
+    }
+
+    .pill-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 13px;
+      border-radius: 999px;
+      background: white;
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .section {
+      margin-top: 22px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 22px 24px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-header h2 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: -0.025em;
+    }
+
+    .section-header p {
+      margin: 5px 0 0;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      border-radius: 999px;
+      padding: 7px 11px;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
+    }
+
+    .tag.arrival { background: var(--blue-soft); color: #1e3a8a; }
+    .tag.seas { background: var(--orange-soft); color: #9a3412; }
+    .tag.wharton { background: var(--purple-soft); color: #6b21a8; }
+    .tag.commencement { background: var(--green-soft); color: #166534; }
+
+    .day-body {
+      padding: 8px 24px 22px;
+    }
+
+    .timeline {
+      position: relative;
+      display: grid;
+      gap: 10px;
+    }
+
+    .item {
+      display: grid;
+      grid-template-columns: 132px 1fr;
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid #f0f1f4;
+    }
+
+    .item:last-child {
+      border-bottom: 0;
+    }
+
+    .time {
+      color: var(--navy);
+      font-weight: 900;
+      font-size: 0.92rem;
+      letter-spacing: -0.01em;
+    }
+
+    .details strong {
+      display: block;
+      margin-bottom: 3px;
+      font-size: 1rem;
+    }
+
+    .details p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .details ul {
+      margin: 6px 0 0 18px;
+      padding: 0;
+      color: var(--muted);
+      font-size: 0.94rem;
+    }
+
+    .dress-code {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      margin-top: 9px;
+      padding: 7px 10px;
+      border-radius: 12px;
+      background: var(--dress-bg);
+      border: 1px solid var(--dress-border);
+      color: var(--dress-text);
+      font-size: 0.86rem;
+      font-weight: 850;
+    }
+
+    .dress-code::before {
+      content: "Dress code:";
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.68rem;
+      color: #8a6500;
+    }
+
+    .map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 7px;
+      color: var(--red);
+      font-size: 0.9rem;
+      font-weight: 800;
+    }
+
+    .note-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 22px;
+    }
+
+    .note {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 15px;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+    }
+
+    .note h3 {
+      margin: 0 0 5px;
+      font-size: 1rem;
+    }
+
+    .note p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 22px;
+      padding-bottom: 10px;
+    }
+
+    .location-card {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #f0f1f4;
+    }
+
+    .location-card:last-child {
+      border-bottom: 0;
+    }
+
+    .location-card strong {
+      display: block;
+    }
+
+    .location-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-top: 2px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      background: var(--navy);
+      color: white;
+      padding: 9px 12px;
+      font-size: 0.86rem;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    @media (max-width: 820px) {
+      .page {
+        width: min(100% - 18px, 720px);
+        padding-top: 10px;
+      }
+
+      .hero {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .hero-grid,
+      .note-row {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
+        flex-direction: column;
+        padding: 18px;
+      }
+
+      .day-body {
+        padding: 6px 18px 18px;
+      }
+
+      .item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+        padding: 13px 0;
+      }
+
+      .time {
+        font-size: 0.85rem;
+      }
+
+      .location-card {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .button {
+        width: fit-content;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+      }
+
+      .page {
+        width: 100%;
+        padding: 0;
+      }
+
+      .hero,
+      .section,
+      .note {
+        box-shadow: none;
+      }
+
+      .quick-links,
+      .button,
+      .map-link {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">🎓 Graduation Weekend · May 15–18, 2026</div>
+      <h1>Akula Family Itinerary</h1>
+      <p class="subtitle">A clean weekend plan for Srinivas, Gouri, Chinmayi, Kaushik, Vissu, and Marali — including ceremonies, family time, meals, travel notes, maps, and dress codes.</p>
+
+      <div class="hero-grid">
+        <div class="hero-card"><span>Home Base</span><strong>Kaushik’s House · 4059 Sansom St</strong></div>
+        <div class="hero-card"><span>Main Ceremony Venue</span><strong>The Palestra · 223 S 33rd St</strong></div>
+        <div class="hero-card"><span>Travel Note</span><strong>Uber recommended; parking will be difficult</strong></div>
+      </div>
+
+      <div class="quick-links">
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=4059%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">📍 Kaushik’s House</a>
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=The%20Palestra%2C%20223%20S%2033rd%20St%2C%20Philadelphia%2C%20PA" target="_blank" rel="noopener">📍 The Palestra</a>
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=Franklin%20Field%2C%20233%20S%2033rd%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">📍 Franklin Field</a>
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=The%20Inn%20at%20Penn%20Woodlands%20Ballroom%2C%203600%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">📍 M&T Brunch</a>
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=Thai%20Singha%20House%2C%203906B%20Chestnut%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">📍 Thai Singha</a>
+        <a class="pill-link" href="https://www.google.com/maps/search/?api=1&query=Penn%27s%20Landing%2C%20401%20S%20Christopher%20Columbus%20Blvd%2C%20Philadelphia%2C%20PA%2019106" target="_blank" rel="noopener">📍 Boat Party</a>
+      </div>
+    </section>
+
+    <div class="note-row">
+      <div class="note"><h3>Clothing</h3><p>Dress codes are called out under each main event. Bring graduation outfits, semi-formal dinner clothes, comfortable walking shoes, and business-casual boat party clothes.</p></div>
+      <div class="note"><h3>Transportation</h3><p>Assume 30 minutes for most hotel ↔ campus or dinner trips. Uber is recommended near campus.</p></div>
+      <div class="note"><h3>Reminder</h3><p>Sunday does not include Vissu. Monday is only Srinivas, Gouri, and Kaushik.</p></div>
+    </div>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Friday · May 15</h2>
+          <p>Arrival, hotel check-in, and settling in.</p>
+        </div>
+        <span class="tag arrival">Arrival Day</span>
+      </div>
+      <div class="day-body timeline">
+        <div class="item">
+          <div class="time">Evening</div>
+          <div class="details"><strong>Arrive in Philadelphia</strong><p>Fly in, check into the hotel, and settle in for the weekend.</p></div>
+        </div>
+        <div class="item">
+          <div class="time">Night</div>
+          <div class="details"><strong>Easy night</strong><p>Relax, unpack, and get ready for the graduation weekend.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Saturday · May 16</h2>
+          <p>SEAS Engineering ceremony, photos, campus walk, and graduation dinner.</p>
+        </div>
+        <span class="tag seas">SEAS Ceremony</span>
+      </div>
+      <div class="day-body timeline">
+        <div class="item"><div class="time">10:00–11:00am</div><div class="details"><strong>Visit Kaushik’s house</strong><p>4059 Sansom St. Everyone will be there; casual hangout.</p><div class="dress-code">Casual clothing</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=4059%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">11:00–11:30am</div><div class="details"><strong>Commute back to hotel</strong><p>Plan for about 30 minutes.</p></div></div>
+        <div class="item"><div class="time">11:30am–1:00pm</div><div class="details"><strong>Get ready separately</strong><p>Kaushik gets ready at his house and heads to the ceremony. Family gets ready at the hotel.</p></div></div>
+        <div class="item"><div class="time">1:00–1:30pm</div><div class="details"><strong>Uber to The Palestra</strong><p>Parking will be difficult, so Uber is recommended.</p></div></div>
+        <div class="item"><div class="time">1:30–4:00pm</div><div class="details"><strong>SEAS Undergraduate Ceremony</strong><p>The Palestra, 223 S 33rd St.</p><div class="dress-code">Graduation / ceremony attire</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The%20Palestra%2C%20223%20S%2033rd%20St%2C%20Philadelphia%2C%20PA" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">4:00–5:00pm</div><div class="details"><strong>Photos outside The Palestra</strong><p>Family photos right after the ceremony.</p><div class="dress-code">Graduation / ceremony attire</div></div></div>
+        <div class="item"><div class="time">5:00–6:00pm</div><div class="details"><strong>Walk around campus</strong><p>Walk back toward Kaushik’s house.</p><div class="dress-code">Comfortable shoes strongly recommended</div></div></div>
+        <div class="item"><div class="time">6:00–7:30pm</div><div class="details"><strong>Return to hotel + relax</strong><p>30-minute commute back, then downtime before dinner.</p></div></div>
+        <div class="item"><div class="time">7:30–8:00pm</div><div class="details"><strong>Commute to dinner</strong><p>Plan for about 30 minutes.</p></div></div>
+        <div class="item"><div class="time">8:00–10:00pm</div><div class="details"><strong>Graduation dinner at Thai Singha House</strong><p>Thai Singha House, 3906B Chestnut St. Dinner with Kaushik and Ashwin’s friends and families, around 20 people total.</p><div class="dress-code">Semi-formal / nice dinner attire</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Thai%20Singha%20House%2C%203906B%20Chestnut%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">10:00pm</div><div class="details"><strong>Back for the night</strong><p>Family returns to hotel. Kaushik returns to his house.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Sunday · May 17</h2>
+          <p>Wharton ceremony, M&T brunch, city walk, and boat party.</p>
+        </div>
+        <span class="tag wharton">Wharton + M&T</span>
+      </div>
+      <div class="day-body timeline">
+        <div class="item"><div class="time">6:30–8:00am</div><div class="details"><strong>Get ready</strong><p>Kaushik gets ready at the hotel. Vissu is doing his own thing today.</p></div></div>
+        <div class="item"><div class="time">8:00–8:30am</div><div class="details"><strong>Uber to The Palestra</strong><p>Plan for about 30 minutes.</p></div></div>
+        <div class="item"><div class="time">8:30–11:00am</div><div class="details"><strong>Wharton Undergraduate Ceremony</strong><p>The Palestra, 223 S 33rd St.</p><div class="dress-code">Graduation / ceremony attire</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The%20Palestra%2C%20223%20S%2033rd%20St%2C%20Philadelphia%2C%20PA" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">11:00–11:30am</div><div class="details"><strong>Photos</strong><p>Shorter photo session after the ceremony.</p><div class="dress-code">Graduation / ceremony attire</div></div></div>
+        <div class="item"><div class="time">11:30–11:45am</div><div class="details"><strong>Walk to M&T brunch</strong><p>Short walk to The Inn at Penn.</p></div></div>
+        <div class="item"><div class="time">11:45am–1:00pm</div><div class="details"><strong>M&T Graduation Brunch</strong><p>The Inn at Penn, Woodlands Ballroom, 3600 Sansom St. Five family members attending today.</p><div class="dress-code">Graduation / brunch attire</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=The%20Inn%20at%20Penn%20Woodlands%20Ballroom%2C%203600%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">1:00–2:30pm</div><div class="details"><strong>Change + relax</strong><p>Kaushik goes home to change. Family returns to hotel, changes, relaxes, and meets around 2:30pm.</p></div></div>
+        <div class="item"><div class="time">2:30–6:30pm</div><div class="details"><strong>City tour + hanging out</strong><p>Walking outdoors.</p><div class="dress-code">Comfortable casual clothing and walking shoes</div></div></div>
+        <div class="item"><div class="time">7:00–8:00pm</div><div class="details"><strong>Downtime</strong><p>No fixed plan; relax before the night event.</p></div></div>
+        <div class="item"><div class="time">8:00–9:00pm</div><div class="details"><strong>Get ready for boat party</strong><p>Kaushik and Chinmayi get ready. Srinivas, Gouri, and Marali relax.</p></div></div>
+        <div class="item"><div class="time">9:00–9:30pm</div><div class="details"><strong>Uber to boat</strong><p>Kaushik will Uber and add a stop for Chinmayi.</p><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Penn%27s%20Landing%2C%20401%20S%20Christopher%20Columbus%20Blvd%2C%20Philadelphia%2C%20PA%2019106" target="_blank" rel="noopener">Open Penn’s Landing in Google Maps →</a></div></div>
+        <div class="item"><div class="time">9:30pm–12:00am</div><div class="details"><strong>Graduation boat party</strong><p>Penn’s Landing, 401 S Christopher Columbus Blvd.</p><div class="dress-code">Business casual — button-down/slacks or nice dress</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Penn%27s%20Landing%2C%20401%20S%20Christopher%20Columbus%20Blvd%2C%20Philadelphia%2C%20PA%2019106" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Monday · May 18</h2>
+          <p>Penn Commencement, time at Kaushik’s house, final dinner, and goodbyes.</p>
+        </div>
+        <span class="tag commencement">Commencement</span>
+      </div>
+      <div class="day-body timeline">
+        <div class="item"><div class="time">7:00–9:00am</div><div class="details"><strong>Wake up, get ready, head to Franklin Field</strong><p>Kaushik will get to the field a bit earlier.</p></div></div>
+        <div class="item"><div class="time">Before ceremony</div><div class="details"><strong>Parking / belongings</strong><p>Parents can put things in the car and park near Kaushik’s house. Kaushik will give Srinivas and Gouri a key.</p></div></div>
+        <div class="item"><div class="time">9:30am–12:00pm</div><div class="details"><strong>Penn Commencement</strong><p>Franklin Field, 233 S 33rd St. This is the university-wide ceremony with no walking/name call.</p><div class="dress-code">Graduation / ceremony attire</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Franklin%20Field%2C%20233%20S%2033rd%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">12:00–3:30pm</div><div class="details"><strong>Relax at Kaushik’s house</strong><p>Downtime at the house. Wear clothing suitable for graduation dinner.</p></div></div>
+        <div class="item"><div class="time">3:30–4:00pm</div><div class="details"><strong>Commute to dinner</strong><p>Plan for about 30 minutes.</p></div></div>
+        <div class="item"><div class="time">4:00–7:00pm</div><div class="details"><strong>Graduation dinner at Sampan</strong><p>Center City, 124 S 13th St.</p><div class="dress-code">Semi-formal</div><a class="map-link" href="https://www.google.com/maps/search/?api=1&query=Sampan%2C%20124%20S%2013th%20St%2C%20Philadelphia%2C%20PA%2019107" target="_blank" rel="noopener">Open in Google Maps →</a></div></div>
+        <div class="item"><div class="time">After dinner</div><div class="details"><strong>Back to Kaushik’s house + goodbyes</strong><p>Return to the house and wrap up the weekend.</p></div></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div>
+          <h2>Key Locations</h2>
+          <p>Tap any button to open Google Maps.</p>
+        </div>
+      </div>
+      <div class="day-body">
+        <div class="location-card"><div><strong>Kaushik’s House</strong><span>4059 Sansom St, Philadelphia, PA 19104</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=4059%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>The Palestra</strong><span>223 S 33rd St, Philadelphia, PA 19104</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=The%20Palestra%2C%20223%20S%2033rd%20St%2C%20Philadelphia%2C%20PA" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>Franklin Field</strong><span>233 S 33rd St, Philadelphia, PA 19104</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=Franklin%20Field%2C%20233%20S%2033rd%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>The Inn at Penn — Woodlands Ballroom</strong><span>3600 Sansom St, Philadelphia, PA 19104</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=The%20Inn%20at%20Penn%20Woodlands%20Ballroom%2C%203600%20Sansom%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>Thai Singha House</strong><span>3906B Chestnut St, Philadelphia, PA 19104</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=Thai%20Singha%20House%2C%203906B%20Chestnut%20St%2C%20Philadelphia%2C%20PA%2019104" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>Penn’s Landing / Boat Party</strong><span>401 S Christopher Columbus Blvd, Philadelphia, PA 19106</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=Penn%27s%20Landing%2C%20401%20S%20Christopher%20Columbus%20Blvd%2C%20Philadelphia%2C%20PA%2019106" target="_blank" rel="noopener">Map</a></div>
+        <div class="location-card"><div><strong>Sampan</strong><span>124 S 13th St, Philadelphia, PA 19107</span></div><a class="button" href="https://www.google.com/maps/search/?api=1&query=Sampan%2C%20124%20S%2013th%20St%2C%20Philadelphia%2C%20PA%2019107" target="_blank" rel="noopener">Map</a></div>
+      </div>
+    </section>
+
+    <p class="footer">Akula Family Graduation Weekend · Congratulations, Kaushik! 🎓</p>
+  </main>
+</body>
+</html>
